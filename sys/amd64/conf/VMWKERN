@@ -205,6 +205,7 @@ device      uftdi
 # VMware support
 device      iflib
 device		vmx			# VMware VMXNET3 Ethernet
+device      vmci
 
 device      wmt
 device      evdev
@@ -214,3 +215,7 @@ device		netmap			# netmap(4) support
 
 device	smbus
 device	smb
+
+#sound
+device      sound
+device      snd_es137x
