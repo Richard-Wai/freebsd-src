@@ -18,14 +18,20 @@ options 	PREEMPTION		# Enable kernel thread preemption
 options 	VIMAGE			# Subsystem virtualization, e.g. VNET
 options 	INET			# InterNETworking
 options 	INET6			# IPv6 communications protocols
+#options     CC_CUBIC        # congestion control (CC_CUBIC(4))
+options     CC_CHD
 options     IPSEC
 options     IPSEC_SUPPORT
 options		ROUTE_MPATH		# Multipath routing support
 options 	FIB_ALGO		# Modular fib lookups
 options 	TCP_OFFLOAD		# TCP offload
-options 	TCP_BLACKBOX		# Enhanced TCP event logging
+nooptions 	TCP_BLACKBOX		# Enhanced TCP event logging
 options 	TCP_HHOOK		# hhook(9) framework for TCP
 options		TCP_RFC7413		# TCP Fast Open
+options     TCP_HPTS        # TCP High Precision Timing System (needed by TCP_RACK)
+options     TCP_RACK        # tcp_rack(4) RACK-TLP Loss Detection Algo (new TCP Stack)
+
+
 options     SCTP
 options     SCTP_SUPPORT
 options		KERN_TLS		# TLS transmit & receive offload
@@ -47,11 +53,7 @@ options     ZFS             # ZFS in kernel - also needs ZSTDIO
 options 	GEOM_LABEL		# Provides labelization
 options     GEOM_PART_GPT
 options     GEOM_PART_BSD
-options     GEOM_PART_BSD64
 options     GEOM_PART_MBR
-options     GEOM_MULTIPATH
-options     GEOM_STRIPE
-options     GEOM_MIRROR
 options 	EFIRT			# EFI Runtime Services support
 options 	COMPAT_FREEBSD10	# Compatible with FreeBSD10
 options 	COMPAT_FREEBSD11	# Compatible with FreeBSD11
@@ -72,7 +74,10 @@ options 	CAPABILITIES		# Capsicum capabilities
 options 	MAC			# TrustedBSD MAC Framework
 options     MAC_NTPD
 
-options 	INCLUDE_CONFIG_FILE	# Include this file in kernel
+#options 	INCLUDE_CONFIG_FILE	# Include this file in kernel
+
+
+options     COMPAT_LINUXKPI
 
 
 # Debugging support.  Always need this:
@@ -220,3 +225,5 @@ device	smb
 #sound
 device      sound
 device      snd_es137x
+
+
