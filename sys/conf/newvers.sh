@@ -53,7 +53,6 @@ TYPE="AS-BSD"
 REVISION="15.0"
 BRANCH="RELEASE-p1"
 
->>>>>>> fd57a6f80df0 (AS-BSD Patch: 14.3-RELEASE)
 if [ -n "${BRANCH_OVERRIDE}" ]; then
 	BRANCH=${BRANCH_OVERRIDE}
 fi
