@@ -45,7 +45,7 @@ options 	NFSD			# Network Filesystem Server
 options 	NFSLOCKD		# Network Lock Manager
 options 	MSDOSFS			# MSDOS Filesystem
 options 	CD9660			# ISO 9660 Filesystem
-options 	PROCFS			# Process filesystem (requires PSEUDOFS)
+nooptions 	PROCFS			# Process filesystem (requires PSEUDOFS)
 options 	PSEUDOFS		# Pseudo-filesystem framework
 options 	TMPFS			# Efficient memory filesystem
 options     TARFS           # tarball filesystem
@@ -78,7 +78,9 @@ options     MAC_NTPD
 
 
 options     COMPAT_LINUXKPI
-
+options     LINPROCFS
+options     LINSYSFS
+options     FDESCFS
 
 # Debugging support.  Always need this:
 nooptions 	KDB			# Enable kernel debugger support.
