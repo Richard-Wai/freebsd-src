@@ -77,10 +77,10 @@ options     MAC_NTPD
 #options 	INCLUDE_CONFIG_FILE	# Include this file in kernel
 
 
-options     COMPAT_LINUXKPI
-options     LINPROCFS
-options     LINSYSFS
-options     FDESCFS
+nooptions     COMPAT_LINUXKPI
+nooptions     LINPROCFS
+nooptions     LINSYSFS
+nooptions     FDESCFS
 
 # Debugging support.  Always need this:
 nooptions 	KDB			# Enable kernel debugger support.
