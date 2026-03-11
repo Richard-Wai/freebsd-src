@@ -32,7 +32,6 @@ options     TCPHPTS         # TCP High Precision Timing System (needed by TCP_RA
 options     TCP_RACK        # tcp_rack(4) RACK-TLP Loss Detection Algo (new TCP Stack)
 
 
-options     SCTP
 options     SCTP_SUPPORT
 options		KERN_TLS		# TLS transmit & receive offload
 options 	FFS			# Berkeley Fast Filesystem
