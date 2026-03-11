@@ -115,6 +115,9 @@ device		pci
 options 	PCI_HP			# PCI-Express native HotPlug
 options		PCI_IOV			# PCI SR-IOV support
 
+# EFI devices
+device		efidev			# EFI pseudo-device
+device		efirtc			# EFI RTC
 
 # ATA controllers
 device		ahci			# AHCI-compatible SATA controllers
@@ -198,14 +201,25 @@ device		xhci			# XHCI PCI->USB interface (USB 3.0)
 device		usb			# USB Bus (required)
 device		ukbd			# Keyboard
 device		umass			# Disks/Mass storage - Requires scbus and da
-device      uhid
 device      cd
 device		umodem
 
+
 # HID support
 device		hid             	# Generic HID support
+device      uhid
+device      hkbd
+device      usbhid
 device      hidbus
+device      hidmap
 options 	IICHID_SAMPLING		# Workaround missing GPIO INTR support
+
+# EVDEV
+options     EVDEV_SUPPORT
+device      evdev
+device      uinput
+device      hms
+
 
 #FTDI serial
 device      ucom
@@ -216,17 +230,18 @@ device      iflib
 device		vmx			# VMware VMXNET3 Ethernet
 device      vmci
 
-device      hms
-device      evdev
+
 
 # Netmap provides direct access to TX/RX rings on supported NICs
 device		netmap			# netmap(4) support
 
 device	smbus
 device	smb
+device  intpm
 
 #sound
 device      sound
 device      snd_es137x
 
+makeoptions MODULES_OVERRIDE="sctp"
 
